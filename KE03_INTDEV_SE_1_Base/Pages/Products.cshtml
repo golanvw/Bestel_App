@@ -1,7 +1,23 @@
-﻿w@page
+﻿@page
 @model KE03_INTDEV_SE_1_Base.Pages.ProductsModel
 @{
 }
 <div>
-    <p>placeholder</p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>products</th>
+                <th>Prijs</th>
+                <th>Aantal Orders</th>
+            </tr>
+        </thead>
+        @foreach (var c in Model.Products)
+        {
+            <tr>
+                <td>@Html.DisplayName(c.Name)</td>
+                <td>@Html.DisplayName(c.Price.ToString())</td>
+                <td>@Html.DisplayName(c.Orders.Count.ToString())</td>
+            </tr>
+        }
+    </table>
 </div>
