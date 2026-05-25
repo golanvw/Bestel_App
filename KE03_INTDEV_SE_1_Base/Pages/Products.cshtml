@@ -17,8 +17,26 @@
                 <td>@Html.DisplayName(c.Name)</td>
                 <td>@Html.DisplayName(c.Price.ToString())</td>
                 <td>@Html.DisplayName(c.Orders.Count.ToString())</td>
+                <td>
+                    <form method="post" asp-page-handler="AddToCart">
+                        <input type="hidden" name="id" value="@c.Id" />
+
+                        <button type="submit" class="btn btn-primary">
+                            Voeg toe
+                        </button>
+                    </form>
+                </td>
             </tr>
         }
     </table>
     <a class="border">toevoegen</a>
 </div>
+@* chatgpt heeft me geholpen om de melding te krijgen *@
+@if (TempData["ShowModal"] != null)
+{
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            alert("product toegevoegd aan winkelwagen");
+        });
+    </script>
+}

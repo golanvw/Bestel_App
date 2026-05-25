@@ -22,6 +22,9 @@ namespace KE03_INTDEV_SE_1_Base
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
             builder.Services.AddScoped<IPartRepository, PartRepository>();
 
+            builder.Services.AddDistributedMemoryCache();
+            builder.Services.AddSession();
+
             // Add services to the container.
             builder.Services.AddRazorPages();
 
@@ -50,6 +53,8 @@ namespace KE03_INTDEV_SE_1_Base
             app.UseRouting();
 
             app.UseAuthorization();
+
+            app.UseSession();
 
             app.MapRazorPages();
 

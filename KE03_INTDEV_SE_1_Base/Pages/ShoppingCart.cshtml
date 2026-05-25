@@ -1,0 +1,44 @@
+﻿@page
+@model KE03_INTDEV_SE_1_Base.Pages.ShoppingCartModel
+@{
+}
+<h1>winkelwagen</h1>
+@foreach (var item in Model.CartItems)
+{
+    <div>
+        <p>@item.Name</p>
+        <p>@item.Price</p>
+        <p>Aantal: @item.Quantity</p>
+        <form method="post" asp-page-handler="Remove">
+            <input type="hidden" name="id" value="@item.ProductId" />
+            <button type="submit" class="btn btn-danger">
+                Verwijder
+            </button>
+        </form>
+    </div>
+}
+@if (Model.CartItems != null && Model.CartItems.Any())
+{
+    <form method="post" asp-page-handler="RemoveAll" style="margin-top:20px">
+        <button type="submit" class="btn btn-danger">
+            maak winkelwagen leeg
+        </button>
+    </form>
+}
+
+<h2>Klant</h2>
+<select name="customers" id="customers">
+    @foreach (var customer in Model.Customers)
+    {
+        <option value="@customer.Name">@customer.Name</option>
+    }
+</select>
+<button class="btn btn-primary">bestellen</button>
+@if (TempData["ShowModal"] != null)
+{
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            alert("product verwijderd uit winkelwagen");
+        });
+    </script>
+}
