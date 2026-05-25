@@ -13,11 +13,12 @@
         </thead>
         @foreach (var c in Model.Products)
         {
-            <tr>
+            <tr onclick="window.location='/ProductInfo?id=@c.Id'">
                 <td>@Html.DisplayName(c.Name)</td>
                 <td>@Html.DisplayName(c.Price.ToString())</td>
                 <td>@Html.DisplayName(c.Orders.Count.ToString())</td>
             </tr>
         }
     </table>
+    <a class="border">toevoegen</a>
 </div>
