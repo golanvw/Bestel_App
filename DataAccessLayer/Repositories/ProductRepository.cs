@@ -34,6 +34,15 @@ namespace DataAccessLayer.Repositories
             return _context.Products.Include(p => p.Parts);
         }
 
+        public IEnumerable<Product> GetRandomProducts()
+        {
+            var randomProducts = _context.Products
+                .OrderBy(o => EF.Functions.Random())
+                .Take(3)
+                .ToList();
+            return randomProducts;
+        }
+
         public Product? GetProductById(int id)
         {
             return _context.Products.Include(p => p.Parts).FirstOrDefault(p => p.Id == id);

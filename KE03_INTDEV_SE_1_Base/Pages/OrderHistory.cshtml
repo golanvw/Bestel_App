@@ -1,0 +1,39 @@
+﻿@page
+@model KE03_INTDEV_SE_1_Base.Pages.OrderHistoryModel
+<h1>Bestellingen</h1>
+
+@if (!Model.Orders.Any())
+{
+    <p>Er zijn nog geen bestellingen.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Ordernummer</th>
+                <th>Klant</th>
+                <th>Datum</th>
+                <th>Producten</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.Customer.Name</td>
+                    <td>@order.OrderDate.ToString("dd-MM-yyyy HH:mm")</td>
+                    <td>
+                        <ul>
+                            @foreach (var product in order.Products)
+                            {
+                                <li>@product.Name (€@product.Price)</li>
+                            }
+                        </ul>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

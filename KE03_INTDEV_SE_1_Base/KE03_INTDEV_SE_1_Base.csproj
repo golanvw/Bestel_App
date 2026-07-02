@@ -10,4 +10,8 @@
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="wwwroot\Images\korting.jpg" />
+  </ItemGroup>
+
 </Project>

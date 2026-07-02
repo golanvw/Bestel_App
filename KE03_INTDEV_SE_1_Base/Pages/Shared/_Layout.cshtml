@@ -1,9 +1,29 @@
-﻿<!DOCTYPE html>
+﻿@using System.Text.Json
+@using DataAccessLayer.Models
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var session = HttpContextAccessor.HttpContext.Session;
+
+    var cartJson = session.GetString("cart");
+
+    List<CartItem> cart = new();
+
+    if (!string.IsNullOrEmpty(cartJson))
+    {
+        cart = JsonSerializer.Deserialize<List<CartItem>>(cartJson);
+    }
+
+    var cartCount = cart.Sum(c => c.Quantity);
+}
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - KE03_INTDEV_SE_1_Base</title>
+    <title>@ViewData["Title"] - Matrix inc shop</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/KE03_INTDEV_SE_1_Base.styles.css" asp-append-version="true" />
@@ -12,7 +32,7 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">KE03_INTDEV_SE_1_Base</a>
+                <a class="navbar-brand" asp-area="" asp-page="/Index">Matrix inc shop</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -29,10 +49,23 @@
                             <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Orderhistory">Order History</a>
+                        </li>
+                        <li class="nav-item">
                             <input type="text" placeholder="Search" />
                         </li>
                         <li class="nav-item" style="margin-left:auto">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/ShoppingCart">winkelwagen</a>
+                            <a class="nav-link text-dark position-relative" asp-area="" asp-page="/ShoppingCart">
+                                winkelwagen
+                                <i class="bi bi-cart"></i>
+
+                                @if (cartCount > 0)
+                                {
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        @cartCount
+                                    </span>
+                                }
+                            </a>
                         </li>
                     </ul>
                 </div>

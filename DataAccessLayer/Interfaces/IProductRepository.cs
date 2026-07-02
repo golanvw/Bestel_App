@@ -15,6 +15,8 @@ namespace DataAccessLayer.Interfaces
 
         public void AddProduct(Product product);
 
+        public IEnumerable<Product> GetRandomProducts();
+
         public void UpdateProduct(Product product);
 
         public void DeleteProduct(Product product);

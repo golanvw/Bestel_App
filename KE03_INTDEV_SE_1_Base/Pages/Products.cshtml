@@ -2,36 +2,26 @@
 @model KE03_INTDEV_SE_1_Base.Pages.ProductsModel
 @{
 }
-<div>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>products</th>
-                <th>Prijs</th>
-                <th>Aantal Orders</th>
-            </tr>
-        </thead>
-        @foreach (var c in Model.Products)
-        {
-            <tr onclick="window.location='/ProductInfo?id=@c.Id'">
-                <td>@Html.DisplayName(c.Name)</td>
-                <td>@Html.DisplayName(c.Price.ToString())</td>
-                <td>@Html.DisplayName(c.Orders.Count.ToString())</td>
-                <td>
-                    <form method="post" asp-page-handler="AddToCart">
-                        <input type="hidden" name="id" value="@c.Id" />
 
-                        <button type="submit" class="btn btn-primary">
-                            Voeg toe
-                        </button>
-                    </form>
-                </td>
-            </tr>
-        }
-    </table>
-    <a class="border">toevoegen</a>
+<h1>Alle producten</h1>
+<div class="product-grid">
+    @foreach (var c in Model.Products)
+    {
+        <div class="product-card" onclick="window.location='/ProductInfo?id=@c.Id'">
+            <img src="~/Images/pending.jpg" alt="coolio" style="width:275px" />
+            <h3>@c.Name</h3>
+            <p>@c.Description</p>
+            <p>Prijs: €@c.Price</p>
+            <form method="post" asp-page-handler="AddToCart">
+                <input type="hidden" name="id" value="@c.Id" />
+
+                <button type="submit" class="btn btn-primary">
+                    Voeg toe
+                </button>
+            </form>
+        </div>
+    }
 </div>
-@* chatgpt heeft me geholpen om de melding te krijgen *@
 @if (TempData["ShowModal"] != null)
 {
     <script>

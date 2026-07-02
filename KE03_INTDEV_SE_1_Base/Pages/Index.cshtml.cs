@@ -8,21 +8,21 @@ namespace KE03_INTDEV_SE_1_Base.Pages
     public class IndexModel : PageModel
     {
         private readonly ILogger<IndexModel> _logger;
-        private readonly ICustomerRepository _customerRepository;
+        private readonly IProductRepository _productRepository;
 
-        public IList<Customer> Customers { get; set; }
+        public IList<Product> Products { get; set; }
 
-        public IndexModel(ILogger<IndexModel> logger, ICustomerRepository customerRepository)
+        public IndexModel(ILogger<IndexModel> logger, IProductRepository productRepository)
         {
             _logger = logger;
-            _customerRepository = customerRepository;
-            Customers = new List<Customer>();
+            _productRepository = productRepository;
+            Products = new List<Product>();
         }
 
         public void OnGet()
         {            
-            Customers = _customerRepository.GetAllCustomers().ToList();                            
-            _logger.LogInformation($"getting all {Customers.Count} customers");
+            Products = _productRepository.GetRandomProducts().ToList();                            
+            _logger.LogInformation($"getting all {Products.Count} customers");
         }
     }
 }

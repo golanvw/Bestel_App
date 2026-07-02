@@ -25,15 +25,22 @@
         </button>
     </form>
 }
+<form method="post" asp-page-handler="PlaceOrder">
 
-<h2>Klant</h2>
-<select name="customers" id="customers">
-    @foreach (var customer in Model.Customers)
-    {
-        <option value="@customer.Name">@customer.Name</option>
-    }
-</select>
-<button class="btn btn-primary">bestellen</button>
+    <h2>Klant</h2>
+
+    <select asp-for="SelectedCustomerId">
+        @foreach (var customer in Model.Customers)
+        {
+            <option value="@customer.Id">@customer.Name</option>
+        }
+    </select>
+
+    <button type="submit" class="btn btn-primary">
+        Bestellen
+    </button>
+
+</form>
 @if (TempData["ShowModal"] != null)
 {
     <script>
